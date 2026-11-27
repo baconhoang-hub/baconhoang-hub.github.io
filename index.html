@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Portal — Không gian Web tĩnh cá nhân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf4eb;
+      --bg-dots: #e6dac8;
+      --surface: #fffdf9;
+      --surface-soft: #f5ede0;
+      --ink: #2f2621;
+      --ink-muted: #76675d;
+      --border: #3a2e28;
+      --border-soft: #dfd0be;
+      --shadow: 4px 4px 0px #dccbb7;
+      --shadow-hover: 6px 6px 0px #cbb59c;
+
+      --pastel-peach: #ffe1cc;
+      --pastel-sage: #dcedd3;
+      --pastel-butter: #fff2be;
+      --pastel-lavender: #e6def8;
+      --pastel-rose: #fad6d4;
+      --pastel-sky: #d5ecfa;
+
+      --accent: #e58f65;
+      --accent-dark: #c96e43;
+      --danger: #d96b6b;
+      --success: #4f9468;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dots) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      line-height: 1.55;
+      padding: 36px 20px 96px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header / Bio Card */
+    .bio-header {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 28px 28px 24px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bio-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed var(--border-soft);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+    }
+    .dot.r { background: #f7b7b2; }
+    .dot.y { background: #fae19d; }
+    .dot.g { background: #bce3c5; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pastel-sage);
+      border: 1.5px solid var(--border);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bio-profile {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--pastel-peach), var(--pastel-butter));
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0px var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .bio-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .bio-info h1 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .bio-info p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+    }
+
+    .bio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Section toolbar */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .count-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--pastel-butter);
+      border: 1.5px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+      min-width: 190px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      box-shadow: 3px 3px 0px var(--pastel-peach);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    /* Notice banner */
+    .source-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--pastel-butter);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+    }
+
+    .source-banner.visible {
+      display: flex;
+    }
+
+    /* Cards grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-card:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px #cbb59c;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+
+    .accent-peach  { background: var(--pastel-peach); }
+    .accent-sage   { background: var(--pastel-sage); }
+    .accent-butter { background: var(--pastel-butter); }
+    .accent-lavender { background: var(--pastel-lavender); }
+    .accent-rose   { background: var(--pastel-rose); }
+    .accent-sky    { background: var(--pastel-sky); }
+
+    .card-arrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px 9px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .project-card:hover .card-arrow {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border-soft);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .card-path {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--surface);
+      border: 2px dashed var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Floating Admin Button */
+    .admin-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--pastel-peach);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0px var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .admin-fab:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 5px 5px 0px var(--border);
+      background: #ffd3b5;
+    }
+
+    .admin-fab:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(47, 38, 33, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 8px 8px 0px rgba(58, 46, 40, 0.25);
+      padding: 24px;
+      position: relative;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px dashed var(--border-soft);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: var(--pastel-rose);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--pastel-butter);
+      color: var(--ink);
+      box-shadow: 2px 2px 0px var(--border-soft);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-box-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      box-shadow: 3px 3px 0px var(--pastel-peach);
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .token-row .input {
+      flex: 1;
+    }
+
+    .btn-ghost {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+    }
+
+    /* Emoji picker */
+    .emoji-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .emoji-opt {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+
+    .emoji-opt:hover {
+      transform: scale(1.08);
+    }
+
+    .emoji-opt.selected {
+      border: 2px solid var(--border);
+      background: var(--pastel-peach);
+      box-shadow: 2px 2px 0px var(--border-soft);
+    }
+
+    .emoji-custom {
+      width: 66px;
+      text-align: center;
+      padding: 7px 6px;
+    }
+
+    /* Accent picker */
+    .accent-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .accent-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .accent-swatch.selected::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* File dropzone */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: var(--pastel-sage);
+    }
+
+    .dropzone input[type="file"] {
+      display: none;
+    }
+
+    .file-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pastel-butter);
+      border: 1.5px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--pastel-sage);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0px var(--border);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #cce6be;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-log {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.85rem;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .status-log.visible {
+      display: block;
+    }
+
+    .status-log.success {
+      background: var(--pastel-sage);
+    }
+
+    .status-log.error {
+      background: var(--pastel-rose);
+    }
+
+    /* Manage list */
+    .manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .manage-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .manage-item-text {
+      min-width: 0;
+    }
+
+    .manage-item-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .manage-item-url {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-danger-sm {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--pastel-rose);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-danger-sm:hover {
+      background: #f5b9b5;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 20px 14px 92px; }
+      .bio-header { padding: 20px 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-fab { right: 14px; bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Personal Bio Card -->
+    <header class="bio-header">
+      <div class="bio-top-bar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+          <span style="margin-left: 6px;">bio-portal.html</span>
+        </div>
+        <span class="status-pill">✨ Web Garden</span>
+      </div>
+
+      <div class="bio-profile">
+        <div class="avatar-box" aria-hidden="true">🧸</div>
+        <div class="bio-info">
+          <h1>Góc Web Tĩnh Cá Nhân</h1>
+          <p>
+            Nơi lưu trữ và mở nhanh các mini-app, công cụ nhỏ xinh và trang web tĩnh của tôi trên GitHub Pages.
+          </p>
+          <div class="bio-meta">
+            <span class="meta-tag">📁 Static Apps</span>
+            <span class="meta-tag">⚡ GitHub Pages</span>
+            <span class="meta-tag" id="lastSyncTag">🕒 Đang tải...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fallback / Sync Banner -->
+    <div id="sourceBanner" class="source-banner" role="status">
+      <span id="sourceBannerText"></span>
+      <button type="button" class="btn-ghost" id="reloadListBtn">↻ Tải lại</button>
+    </div>
+
+    <!-- Projects Header + Search -->
+    <section aria-labelledby="projectsHeading">
+      <div class="section-head">
+        <div class="section-title">
+          <h2 id="projectsHeading" style="font-size: inherit;">Dự án &amp; Ứng dụng</h2>
+          <span class="count-badge" id="projectCount">0</span>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm ứng dụng..."
+            aria-label="Tìm kiếm ứng dụng"
+          />
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+
+    <footer class="page-footer">
+      Made with ☁️ &amp; pastel vibes • Hosted on GitHub Pages
+    </footer>
+  </main>
+
+  <!-- Corner Admin Button -->
+  <button type="button" id="openAdminBtn" class="admin-fab" aria-haspopup="dialog">
+    <span>⚙️</span>
+    <span>Quản lý / Thêm Web</span>
+  </button>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="adminModalTitle" class="modal-title">⚙️ Quản lý &amp; Đăng tải Web</h2>
+        <button type="button" id="closeAdminBtn" class="close-btn" aria-label="Đóng bảng điều khiển">✕</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="uploadTab" role="tab" aria-selected="true">🚀 Thêm Web mới</button>
+        <button type="button" class="tab-btn" data-tab="manageTab" role="tab" aria-selected="false">📋 Danh sách &amp; GitHub</button>
+      </div>
+
+      <!-- Tab 1: Upload -->
+      <div id="uploadTab" class="tab-panel active">
+        <form id="uploadForm" novalidate>
+          <!-- GitHub Credentials -->
+          <div class="panel-box">
+            <div class="panel-box-head">
+              <span class="panel-box-title">🔑 Kết nối GitHub (tự lưu trên trình duyệt)</span>
+              <button type="button" id="clearCredsBtn" class="btn-ghost" title="Xóa thông tin khỏi localStorage">Xóa lưu</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ghOwner">GitHub Username</label>
+                <input id="ghOwner" class="input" type="text" placeholder="vd: nguyenvana" autocomplete="username" required />
+              </div>
+              <div class="form-group">
+                <label for="ghRepo">Tên Repository</label>
+                <input id="ghRepo" class="input" type="text" placeholder="vd: nguyenvana.github.io" required />
+              </div>
+              <div class="form-group">
+                <label for="ghBranch">Nhánh (Branch)</label>
+                <input id="ghBranch" class="input" type="text" placeholder="main" value="main" />
+              </div>
+              <div class="form-group">
+                <label for="ghToken">Personal Access Token (PAT)</label>
+                <div class="token-row">
+                  <input id="ghToken" class="input" type="password" placeholder="ghp_... hoặc github_pat_..." required />
+                  <button type="button" id="toggleTokenBtn" class="btn-ghost" aria-label="Hiện hoặc ẩn token">👁️</button>
+                </div>
+              </div>
+            </div>
+            <p class="hint">
+              Token được lưu cục bộ trong <code>localStorage</code>. Cần quyền ghi <code>Contents</code> (Fine-grained PAT) hoặc <code>repo</code> (Classic PAT).
+            </p>
+          </div>
+
+          <!-- New App Details -->
+          <div class="panel-box">
+            <div class="panel-box-head">
+              <span class="panel-box-title">✨ Thông tin Web mới</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="projTitle">Tên dự án</label>
+                <input id="projTitle" class="input" type="text" placeholder="vd: Máy tính Chiikawa" required />
+              </div>
+              <div class="form-group">
+                <label for="projFolder">Tên thư mục lưu</label>
+                <input id="projFolder" class="input" type="text" placeholder="vd: app-moi" required />
+                <p class="hint" id="folderPreview">Đường dẫn: <code>./app-moi/index.html</code></p>
+              </div>
+              <div class="form-group full">
+                <label for="projDesc">Mô tả ngắn (tùy chọn)</label>
+                <input id="projDesc" class="input" type="text" placeholder="vd: Công cụ nhỏ giúp ghi chú nhanh mỗi ngày" />
+              </div>
+
+              <div class="form-group full">
+                <label>Chọn Icon / Emoji</label>
+                <div class="emoji-picker" id="emojiPicker">
+                  <button type="button" class="emoji-opt selected" data-emoji="🌸">🌸</button>
+                  <button type="button" class="emoji-opt" data-emoji="🐹">🐹</button>
+                  <button type="button" class="emoji-opt" data-emoji="🧸">🧸</button>
+                  <button type="button" class="emoji-opt" data-emoji="📝">📝</button>
+                  <button type="button" class="emoji-opt" data-emoji="🎮">🎮</button>
+                  <button type="button" class="emoji-opt" data-emoji="☕">☕</button>
+                  <button type="button" class="emoji-opt" data-emoji="🍓">🍓</button>
+                  <button type="button" class="emoji-opt" data-emoji="📅">📅</button>
+                  <button type="button" class="emoji-opt" data-emoji="🎧">🎧</button>
+                  <button type="button" class="emoji-opt" data-emoji="🚀">🚀</button>
+                  <button type="button" class="emoji-opt" data-emoji="🪴">🪴</button>
+                  <button type="button" class="emoji-opt" data-emoji="🌙">🌙</button>
+                  <input id="customEmoji" class="input emoji-custom" type="text" maxlength="4" placeholder="Khác" title="Nhập emoji tùy chọn" />
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label>Màu thẻ Pastel</label>
+                <div class="accent-picker" id="accentPicker">
+                  <button type="button" class="accent-swatch accent-peach selected" data-accent="peach" title="Đào ấm"></button>
+                  <button type="button" class="accent-swatch accent-sage" data-accent="sage" title="Xanh xô thơm"></button>
+                  <button type="button" class="accent-swatch accent-butter" data-accent="butter" title="Vàng bơ"></button>
+                  <button type="button" class="accent-swatch accent-lavender" data-accent="lavender" title="Oải hương"></button>
+                  <button type="button" class="accent-swatch accent-rose" data-accent="rose" title="Hồng phấn"></button>
+                  <button type="button" class="accent-swatch accent-sky" data-accent="sky" title="Xanh trời"></button>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label>Chọn file <code>.html</code> từ máy tính hoặc điện thoại</label>
+                <label class="dropzone" id="dropzone" for="htmlFileInput">
+                  <div>📄 Nhấn để chọn file <strong>.html</strong> hoặc kéo thả vào đây</div>
+                  <div id="selectedFileBadge" class="file-pill" style="display: none;"></div>
+                  <input id="htmlFileInput" type="file" accept=".html,.htm,text/html" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="publishBtn" class="btn-primary">
+            🚀 Đăng tải lên Web
+          </button>
+
+          <div id="uploadStatus" class="status-log" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Manage existing projects -->
+      <div id="manageTab" class="tab-panel">
+        <div class="panel-box">
+          <div class="panel-box-head">
+            <span class="panel-box-title">📋 Danh sách dự án trong <code>projects.json</code></span>
+            <button type="button" id="syncFromGitHubBtn" class="btn-ghost">↻ Đồng bộ từ GitHub</button>
+          </div>
+          <p class="hint" style="margin-bottom: 12px;">
+            Bạn có thể xóa thẻ khỏi <code>projects.json</code> trên GitHub tại đây (file HTML trong thư mục vẫn được giữ nguyên nếu bạn cần khôi phục).
+          </p>
+          <div id="manageList" class="manage-list"></div>
+          <div id="manageStatus" class="status-log" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'bio_portal_github_creds_v1';
+      const DEFAULT_PROJECTS = [
+        {
+          id: 'chiikawa-habit-tracker',
+          title: 'Chiikawa Habit Tracker',
+          description: 'Ứng dụng theo dõi thói quen hằng ngày phong cách pastel dễ thương.',
+          icon: '🐹',
+          folder: 'chiikawa-habit-tracker',
+          url: './chiikawa-habit-tracker/index.html',
+          accent: 'peach',
+          createdAt: '2026-11-27'
+        }
+      ];
+      const ACCENTS = ['peach', 'sage', 'butter', 'lavender', 'rose', 'sky'];
+
+      let projects = [];
+      let selectedEmoji = '🌸';
+      let selectedAccent = 'peach';
+      let selectedFile = null;
+
+      // DOM elements
+      const projectsGrid = document.getElementById('projectsGrid');
+      const projectCount = document.getElementById('projectCount');
+      const searchInput = document.getElementById('searchInput');
+      const sourceBanner = document.getElementById('sourceBanner');
+      const sourceBannerText = document.getElementById('sourceBannerText');
+      const lastSyncTag = document.getElementById('lastSyncTag');
+      const reloadListBtn = document.getElementById('reloadListBtn');
+
+      const adminModal = document.getElementById('adminModal');
+      const openAdminBtn = document.getElementById('openAdminBtn');
+      const closeAdminBtn = document.getElementById('closeAdminBtn');
+
+      const ghOwnerInput = document.getElementById('ghOwner');
+      const ghRepoInput = document.getElementById('ghRepo');
+      const ghBranchInput = document.getElementById('ghBranch');
+      const ghTokenInput = document.getElementById('ghToken');
+      const toggleTokenBtn = document.getElementById('toggleTokenBtn');
+      const clearCredsBtn = document.getElementById('clearCredsBtn');
+
+      const projTitleInput = document.getElementById('projTitle');
+      const projFolderInput = document.getElementById('projFolder');
+      const projDescInput = document.getElementById('projDesc');
+      const folderPreview = document.getElementById('folderPreview');
+      const emojiPicker = document.getElementById('emojiPicker');
+      const customEmojiInput = document.getElementById('customEmoji');
+      const accentPicker = document.getElementById('accentPicker');
+
+      const dropzone = document.getElementById('dropzone');
+      const htmlFileInput = document.getElementById('htmlFileInput');
+      const selectedFileBadge = document.getElementById('selectedFileBadge');
+
+      const uploadForm = document.getElementById('uploadForm');
+      const publishBtn = document.getElementById('publishBtn');
+      const uploadStatus = document.getElementById('uploadStatus');
+
+      const manageList = document.getElementById('manageList');
+      const manageStatus = document.getElementById('manageStatus');
+      const syncFromGitHubBtn = document.getElementById('syncFromGitHubBtn');
+
+      // Helpers
+      function sanitizeFolder(raw) {
+        return raw
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/[^a-z0-9-_]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function normalizeProjects(data) {
+        const arr = Array.isArray(data) ? data : (data && Array.isArray(data.projects) ? data.projects : []);
+        return arr.map((item, idx) => {
+          const folder = (item.folder || item.id || `app-${idx + 1}`).replace(/^\/+|\/+$/g, '');
+          const url = item.url || `./${folder}/index.html`;
+          const accent = ACCENTS.includes(item.accent) ? item.accent : ACCENTS[idx % ACCENTS.length];
+          return {
+            id: item.id || folder,
+            title: item.title || folder,
+            description: item.description || '',
+            icon: item.icon || '🌐',
+            folder,
+            url,
+            accent,
+            createdAt: item.createdAt || ''
+          };
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function setBanner(msg) {
+        if (!msg) {
+          sourceBanner.classList.remove('visible');
+          sourceBannerText.textContent = '';
+        } else {
+          sourceBannerText.textContent = msg;
+          sourceBanner.classList.add('visible');
+        }
+      }
+
+      function setStatus(el, msg, type = '') {
+        el.textContent = msg;
+        el.className = 'status-log visible' + (type ? ` ${type}` : '');
+      }
+
+      function clearStatus(el) {
+        el.textContent = '';
+        el.className = 'status-log';
+      }
+
+      // UTF-8 safe Base64 helpers
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.replace(/\s/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            const commaIdx = result.indexOf(',');
+            resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+          };
+          reader.onerror = () => reject(reader.error || new Error('Không thể đọc file đã chọn.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // LocalStorage credentials
+      function loadCreds() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved.owner) ghOwnerInput.value = saved.owner;
+          if (saved.repo) ghRepoInput.value = saved.repo;
+          if (saved.branch) ghBranchInput.value = saved.branch;
+          if (saved.token) ghTokenInput.value = saved.token;
+        } catch {
+          // Ignore corrupted storage
+        }
+      }
+
+      function saveCreds() {
+        const payload = {
+          owner: ghOwnerInput.value.trim(),
+          repo: ghRepoInput.value.trim(),
+          branch: ghBranchInput.value.trim() || 'main',
+          token: ghTokenInput.value.trim()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        return payload;
+      }
+
+      // Render project cards
+      function renderProjects() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = projects.filter((p) => {
+          if (!query) return true;
+          return (
+            p.title.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query) ||
+            p.folder.toLowerCase().includes(query)
+          );
+        });
+
+        projectCount.textContent = String(projects.length);
+
+        if (filtered.length === 0) {
+          projectsGrid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size: 2rem; margin-bottom: 8px;">🫧</div>
+              <div>Không tìm thấy ứng dụng phù hợp.</div>
+            </div>
+          `;
+          return;
+        }
+
+        projectsGrid.innerHTML = filtered
+          .map((p) => {
+            const desc = p.description
+              ? escapeHtml(p.description)
+              : 'Ứng dụng web tĩnh được lưu trữ trên GitHub Pages.';
+            const dateLabel = p.createdAt ? escapeHtml(p.createdAt) : 'Static';
+            return `
+              <a class="project-card" href="${escapeHtml(p.url)}">
+                <div class="card-top">
+                  <div class="card-icon accent-${escapeHtml(p.accent)}">${escapeHtml(p.icon)}</div>
+                  <span class="card-arrow">Mở ↗</span>
+                </div>
+                <h3 class="card-title">${escapeHtml(p.title)}</h3>
+                <p class="card-desc">${desc}</p>
+                <div class="card-footer">
+                  <span class="card-path" title="${escapeHtml(p.url)}">${escapeHtml(p.url)}</span>
+                  <span>${dateLabel}</span>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      }
+
+      function renderManageList() {
+        if (projects.length === 0) {
+          manageList.innerHTML = `<div class="hint">Chưa có dự án nào trong danh sách.</div>`;
+          return;
+        }
+        manageList.innerHTML = projects
+          .map(
+            (p, idx) => `
+            <div class="manage-item">
+              <div class="manage-item-info">
+                <span style="font-size: 1.35rem;">${escapeHtml(p.icon)}</span>
+                <div class="manage-item-text">
+                  <div class="manage-item-title">${escapeHtml(p.title)}</div>
+                  <div class="manage-item-url">${escapeHtml(p.url)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-danger-sm" data-delete-idx="${idx}">Xóa thẻ</button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Load projects.json with fallback
+      async function loadProjects() {
+        try {
+          const res = await fetch(`./projects.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const parsed = normalizeProjects(data);
+          projects = parsed.length > 0 ? parsed : [...DEFAULT_PROJECTS];
+          setBanner('');
+          lastSyncTag.textContent = `📦 ${projects.length} ứng dụng`;
+        } catch (err) {
+          projects = [...DEFAULT_PROJECTS];
+          lastSyncTag.textContent = '📦 Danh sách mặc định';
+          if (location.protocol === 'file:') {
+            setBanner('Đang mở qua file:// nên trình duyệt chặn đọc projects.json — đang hiển thị danh sách mặc định.');
+          } else {
+            setBanner('Chưa tìm thấy projects.json — đang hiển thị danh sách mặc định (chiikawa-habit-tracker).');
+          }
+        }
+        renderProjects();
+        renderManageList();
+      }
+
+      // GitHub REST API helpers
+      async function githubRequest(url, token, options = {}) {
+        const res = await fetch(url, {
+          ...options,
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+            ...(options.headers || {})
+          }
+        });
+        const text = await res.text();
+        let data = null;
+        try {
+          data = text ? JSON.parse(text) : null;
+        } catch {
+          data = { message: text };
+        }
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      async function getFileFromGitHub({ owner, repo, branch, path, token }) {
+        const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+        const refQuery = branch ? `?ref=${encodeURIComponent(branch)}` : '';
+        const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}${refQuery}`;
+        return githubRequest(url, token, { method: 'GET' });
+      }
+
+      async function putFileToGitHub({ owner, repo, branch, path, token, base64Content, message, sha }) {
+        const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+        const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+        const body = {
+          message,
+          content: base64Content
+        };
+        if (branch) body.branch = branch;
+        if (sha) body.sha = sha;
+
+        return githubRequest(url, token, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+      }
+
+      // Event listeners: Modal & Tabs
+      function openModal() {
+        adminModal.classList.add('open');
+        clearStatus(uploadStatus);
+        clearStatus(manageStatus);
+        renderManageList();
+      }
+
+      function closeModal() {
+        adminModal.classList.remove('open');
+      }
+
+      openAdminBtn.addEventListener('click', openModal);
+      closeAdminBtn.addEventListener('click', closeModal);
+      adminModal.addEventListener('click', (e) => {
+        if (e.target === adminModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && adminModal.classList.contains('open')) closeModal();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Credentials actions
+      toggleTokenBtn.addEventListener('click', () => {
+        const isPwd = ghTokenInput.type === 'password';
+        ghTokenInput.type = isPwd ? 'text' : 'password';
+        toggleTokenBtn.textContent = isPwd ? '🙈' : '👁️';
+      });
+
+      clearCredsBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        ghOwnerInput.value = '';
+        ghRepoInput.value = '';
+        ghBranchInput.value = 'main';
+        ghTokenInput.value = '';
+        setStatus(uploadStatus, 'Đã xóa thông tin GitHub đã lưu khỏi trình duyệt.', 'success');
+      });
+
+      // Folder slug auto-preview
+      projFolderInput.addEventListener('input', () => {
+        const clean = sanitizeFolder(projFolderInput.value);
+        folderPreview.innerHTML = `Đường dẫn: <code>./${escapeHtml(clean || 'app-moi')}/index.html</code>`;
+      });
+
+      projTitleInput.addEventListener('blur', () => {
+        if (!projFolderInput.value.trim() && projTitleInput.value.trim()) {
+          const slug = sanitizeFolder(projTitleInput.value);
+          projFolderInput.value = slug;
+          folderPreview.innerHTML = `Đường dẫn: <code>./${escapeHtml(slug || 'app-moi')}/index.html</code>`;
+        }
+      });
+
+      // Emoji & accent pickers
+      emojiPicker.addEventListener('click', (e) => {
+        const btn = e.target.closest('.emoji-opt');
+        if (!btn) return;
+        emojiPicker.querySelectorAll('.emoji-opt').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedEmoji = btn.dataset.emoji;
+        customEmojiInput.value = '';
+      });
+
+      customEmojiInput.addEventListener('input', () => {
+        const val = customEmojiInput.value.trim();
+        if (val) {
+          emojiPicker.querySelectorAll('.emoji-opt').forEach((b) => b.classList.remove('selected'));
+          selectedEmoji = val;
+        }
+      });
+
+      accentPicker.addEventListener('click', (e) => {
+        const swatch = e.target.closest('.accent-swatch');
+        if (!swatch) return;
+        accentPicker.querySelectorAll('.accent-swatch').forEach((s) => s.classList.remove('selected'));
+        swatch.classList.add('selected');
+        selectedAccent = swatch.dataset.accent;
+      });
+
+      // File selection & drag-drop
+      function handleFileSelection(file) {
+        if (!file) return;
+        selectedFile = file;
+        const sizeKb = (file.size / 1024).toFixed(1);
+        selectedFileBadge.textContent = `✅ ${file.name} (${sizeKb} KB)`;
+        selectedFileBadge.style.display = 'inline-block';
+      }
+
+      htmlFileInput.addEventListener('change', () => {
+        if (htmlFileInput.files && htmlFileInput.files[0]) {
+          handleFileSelection(htmlFileInput.files[0]);
+        }
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('dragover');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleFileSelection(file);
+      });
+
+      // Upload flow
+      uploadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearStatus(uploadStatus);
+
+        const creds = saveCreds();
+        const title = projTitleInput.value.trim();
+        const folder = sanitizeFolder(projFolderInput.value);
+        const description = projDescInput.value.trim();
+        const icon = (customEmojiInput.value.trim() || selectedEmoji || '🌐').trim();
+
+        if (!creds.owner || !creds.repo || !creds.token) {
+          setStatus(uploadStatus, '⚠️ Vui lòng nhập đầy đủ GitHub Username, Repository và Personal Access Token.', 'error');
+          return;
+        }
+        if (!title) {
+          setStatus(uploadStatus, '⚠️ Vui lòng nhập Tên dự án.', 'error');
+          return;
+        }
+        if (!folder) {
+          setStatus(uploadStatus, '⚠️ Tên thư mục lưu không hợp lệ (chỉ dùng chữ cái không dấu, số, dấu gạch ngang).', 'error');
+          return;
+        }
+        if (!selectedFile) {
+          setStatus(uploadStatus, '⚠️ Vui lòng chọn một file .html để đăng tải.', 'error');
+          return;
+        }
+
+        const targetHtmlPath = `${folder}/index.html`;
+        const today = new Date().toISOString().slice(0, 10);
+
+        publishBtn.disabled = true;
+        publishBtn.textContent = '⏳ Đang đăng tải lên GitHub...';
+
+        try {
+          // Step 1: Read file & check existing HTML sha
+          setStatus(uploadStatus, `1/3 Đang đọc file và kiểm tra ${targetHtmlPath}...`);
+          const htmlBase64 = await fileToBase64(selectedFile);
+
+          const existingHtml = await getFileFromGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: targetHtmlPath,
+            token: creds.token
+          });
+
+          if (!existingHtml.ok && existingHtml.status !== 404) {
+            throw new Error(
+              `Không thể kiểm tra repo (${existingHtml.status}): ${existingHtml.data?.message || 'Lỗi GitHub API'}`
+            );
+          }
+
+          const htmlSha = existingHtml.ok ? existingHtml.data.sha : undefined;
+
+          // Step 2: Upload {folder}/index.html
+          setStatus(uploadStatus, `2/3 Đang đẩy ${targetHtmlPath} lên GitHub...`);
+          const putHtmlRes = await putFileToGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: targetHtmlPath,
+            token: creds.token,
+            base64Content: htmlBase64,
+            message: `${htmlSha ? 'Update' : 'Add'} ${title} (${targetHtmlPath})`,
+            sha: htmlSha
+          });
+
+          if (!putHtmlRes.ok) {
+            throw new Error(
+              `Lỗi khi đẩy file HTML (${putHtmlRes.status}): ${putHtmlRes.data?.message || 'Không rõ nguyên nhân'}`
+            );
+          }
+
+          // Step 3: Read & update projects.json on GitHub
+          setStatus(uploadStatus, '3/3 Đang cập nhật danh sách trong projects.json...');
+          const existingJsonRes = await getFileFromGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: 'projects.json',
+            token: creds.token
+          });
+
+          let remoteList = [...DEFAULT_PROJECTS];
+          let jsonSha;
+
+          if (existingJsonRes.ok && existingJsonRes.data && existingJsonRes.data.content) {
+            jsonSha = existingJsonRes.data.sha;
+            try {
+              const decoded = base64ToUtf8(existingJsonRes.data.content);
+              const parsed = normalizeProjects(JSON.parse(decoded));
+              if (parsed.length > 0) remoteList = parsed;
+            } catch {
+              // Keep default if remote projects.json wasn't valid JSON
+            }
+          } else if (existingJsonRes.status !== 404) {
+            throw new Error(
+              `Không thể đọc projects.json trên GitHub (${existingJsonRes.status}): ${existingJsonRes.data?.message || ''}`
+            );
+          }
+
+          const newEntry = {
+            id: folder,
+            title,
+            description,
+            icon,
+            folder,
+            url: `./${folder}/index.html`,
+            accent: selectedAccent,
+            createdAt: today
+          };
+
+          const existingIdx = remoteList.findIndex(
+            (item) => item.folder === folder || item.url === newEntry.url
+          );
+          if (existingIdx >= 0) {
+            remoteList[existingIdx] = newEntry;
+          } else {
+            remoteList.unshift(newEntry);
+          }
+
+          const updatedJsonText = JSON.stringify(remoteList, null, 2) + '\n';
+          const putJsonRes = await putFileToGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: 'projects.json',
+            token: creds.token,
+            base64Content: utf8ToBase64(updatedJsonText),
+            message: `Update projects.json: add ${title}`,
+            sha: jsonSha
+          });
+
+          if (!putJsonRes.ok) {
+            throw new Error(
+              `Đã đẩy HTML nhưng lỗi khi cập nhật projects.json (${putJsonRes.status}): ${putJsonRes.data?.message || ''}`
+            );
+          }
+
+          // Update UI immediately
+          projects = remoteList;
+          renderProjects();
+          renderManageList();
+          setBanner('');
+          lastSyncTag.textContent = `📦 ${projects.length} ứng dụng`;
+
+          // Reset app fields (keep GitHub creds)
+          projTitleInput.value = '';
+          projFolderInput.value = '';
+          projDescInput.value = '';
+          folderPreview.innerHTML = 'Đường dẫn: <code>./app-moi/index.html</code>';
+          selectedFile = null;
+          htmlFileInput.value = '';
+          selectedFileBadge.style.display = 'none';
+
+          setStatus(
+            uploadStatus,
+            `🎉 Đăng tải thành công!\n• File đã lên: ${targetHtmlPath}\n• Đã cập nhật projects.json\n• GitHub Pages thường mất khoảng 30–60 giây để build xong link mới.`,
+            'success'
+          );
+        } catch (err) {
+          setStatus(uploadStatus, `❌ ${err.message || 'Có lỗi xảy ra khi gọi GitHub API.'}`, 'error');
+        } finally {
+          publishBtn.disabled = false;
+          publishBtn.textContent = '🚀 Đăng tải lên Web';
+        }
+      });
+
+      // Sync from GitHub in Manage Tab
+      syncFromGitHubBtn.addEventListener('click', async () => {
+        clearStatus(manageStatus);
+        const creds = saveCreds();
+        if (!creds.owner || !creds.repo || !creds.token) {
+          setStatus(manageStatus, '⚠️ Vui lòng nhập thông tin GitHub ở tab "Thêm Web mới" trước.', 'error');
+          return;
+        }
+        try {
+          setStatus(manageStatus, '⏳ Đang tải projects.json từ GitHub...');
+          const res = await getFileFromGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: 'projects.json',
+            token: creds.token
+          });
+          if (!res.ok) {
+            throw new Error(`Không tìm thấy hoặc không đọc được projects.json (${res.status}).`);
+          }
+          const parsed = normalizeProjects(JSON.parse(base64ToUtf8(res.data.content)));
+          projects = parsed;
+          renderProjects();
+          renderManageList();
+          setStatus(manageStatus, `✅ Đã đồng bộ ${projects.length} dự án từ GitHub.`, 'success');
+        } catch (err) {
+          setStatus(manageStatus, `❌ ${err.message}`, 'error');
+        }
+      });
+
+      // Delete card from projects.json on GitHub
+      manageList.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-delete-idx]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.deleteIdx);
+        const target = projects[idx];
+        if (!target) return;
+
+        const creds = saveCreds();
+        if (!creds.owner || !creds.repo || !creds.token) {
+          setStatus(manageStatus, '⚠️ Cần nhập GitHub Username, Repo và Token ở tab "Thêm Web mới" để cập nhật GitHub.', 'error');
+          return;
+        }
+
+        if (!confirm(`Xóa "${target.title}" khỏi projects.json trên GitHub?`)) return;
+
+        clearStatus(manageStatus);
+        btn.disabled = true;
+        try {
+          setStatus(manageStatus, `⏳ Đang cập nhật projects.json trên GitHub...`);
+          const existingJsonRes = await getFileFromGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: 'projects.json',
+            token: creds.token
+          });
+
+          let list = [...projects];
+          let sha;
+          if (existingJsonRes.ok && existingJsonRes.data) {
+            sha = existingJsonRes.data.sha;
+            list = normalizeProjects(JSON.parse(base64ToUtf8(existingJsonRes.data.content)));
+          }
+
+          const nextList = list.filter((item) => item.url !== target.url && item.folder !== target.folder);
+          const putRes = await putFileToGitHub({
+            owner: creds.owner,
+            repo: creds.repo,
+            branch: creds.branch,
+            path: 'projects.json',
+            token: creds.token,
+            base64Content: utf8ToBase64(JSON.stringify(nextList, null, 2) + '\n'),
+            message: `Remove ${target.title} from projects.json`,
+            sha
+          });
+
+          if (!putRes.ok) {
+            throw new Error(`Lỗi GitHub (${putRes.status}): ${putRes.data?.message || ''}`);
+          }
+
+          projects = nextList;
+          renderProjects();
+          renderManageList();
+          lastSyncTag.textContent = `📦 ${projects.length} ứng dụng`;
+          setStatus(manageStatus, `✅ Đã xóa thẻ "${target.title}" khỏi projects.json.`, 'success');
+        } catch (err) {
+          setStatus(manageStatus, `❌ ${err.message}`, 'error');
+          btn.disabled = false;
+        }
+      });
+
+      // Search & reload
+      searchInput.addEventListener('input', renderProjects);
+      reloadListBtn.addEventListener('click', loadProjects);
+
+      // Init
+      loadCreds();
+      loadProjects();
+    })();
+  </script>
+</body>
+</html>
